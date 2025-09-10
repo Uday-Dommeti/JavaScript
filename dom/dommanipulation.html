@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id='hi' style="font-size: 50px;"></div>
+    <ul id="l1"></ul>
+    <!-- <button id="btn" onclick="abc()"></button> -->
+    <script>
+        // var x=document.getElementById('hi');
+        // x.innerHTML+=' Hello world';
+        // x.style.fontSize=20+'px'; // Corrected to use px units
+        // x.style.color='darkblue';
+        // x.style.fontWeight=200; // Font weight does not accept px units, use numeric values like 400, 700, etc.
+        // document.body.appendChild(x);
+        // var y=document.getElementById("btn");
+        // y.innerHTML='Click Me';
+        // y.style.fontSize=20+'px';
+        // document.body.appendChild(y);
+        // function abc(){
+        //     x.style.border='2px solid green';
+        //     x.style.padding='10px';
+        //     x.style.borderRadius='10px';
+        //     x.style.padding='10px';
+        //     x.style.margin='10px';
+        //     x.style.textAlign='center';
+        // }
+
+        // var img1=["https://www.mciinstitute.edu.au/hs-fs/hubfs/The%20Four%20D%E2%80%99s%20of%20Success%20-%20sucess.png?width=500&height=333&name=The%20Four%20D%E2%80%99s%20of%20Success%20-%20sucess.png",
+        // "https://carwow-uk-wp-3.imgix.net/18015-MC20BluInfinito-scaled-e1707920217641.jpg",
+        // "https://cdn.motor1.com/images/mgl/MkO9NN/s1/future-supercars.webp"];
+        // img1.forEach(function(y){
+        //     var x=document.createElement('img');
+        //     x.src=y;
+        //     x.style.width='200px';
+        //     x.style.border='5px solid green';
+        //     x.style.margin='5px';
+        //     document.getElementById('hi').appendChild(x);
+        // });
+
+        // var num=prompt("Enter a number",0);
+        // var ans=document.createElement('h3');
+        // if(num%2==0){
+        //     ans.innerHTML= num + " is Even";
+        // }
+        // else{
+        //     ans.innerHTML= num + " is Odd";
+        // }
+        // document.body.appendChild(ans);
+
+        // var col=prompt("Enter color");
+        // document.body.style.backgroundColor=col;
+        
+        // var dd1=document.createElement('h1');
+        // dd1.innerHTML="Hello there!!";
+        // document.getElementById('hi').appendChild(dd1);
+
+        // for(var i=1;i<=5;i++){
+        //     var x=document.createElement('li');
+        //     x.innerHTML=i;
+        //     document.getElementById('l1').appendChild(x);
+        // }
+
+        var heroines=['salma hyke','penelop cruz','anushka','samanta','soundarya'];
+        for(var i of heroines){
+            var x=document.createElement('li');
+            x.innerHTML=i+" ";
+            var btn=document.createElement('button');
+            btn.innerHTML='Details';
+            x.appendChild(btn);
+            document.getElementById('l1').appendChild(x);
+        }
+        
+    </script>
+</body>
+</html>

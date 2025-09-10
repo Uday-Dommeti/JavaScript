@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // var x=10;
+        // let y=20;
+
+        // function myfunction(){
+        //     var x=30;
+        //     console.log(x);
+        // }
+
+        // myfunction();
+        // console.log(x);
+
+        // const myArray=[1,2,3];
+        // Object.freeze(myArray);
+        // myArray.push(4);
+        // console.log(myArray);
+
+        // const a=10;
+        // a=20;
+        // console.log(a);
+
+        // const myObject={a:1};
+        // myObject.b=2;
+        // console.log(myObject);
+
+        // if(true){
+        //     let blocklet = "Block let";
+        //     const blockconst="Block Const";
+        //     var blockvar="Block var";
+        // }
+        // console.log(blocklet);
+        // console.log(blockconst);
+        // console.log(blockvar);
+
+        // for(let i=0;i<5;i++){
+        //     setTimeout(() => console.log(i),2000);
+        // }
+
+        // for(var i=0;i<5;i++){
+        //     setTimeout(() => console.log(i),1000);
+        // }
+
+        function createCounter(){
+            let count=0;
+            return{
+                increment: () => ++count,
+                decrement: () => --count
+            };
+        }
+
+        const counter=createCounter();
+        console.log(counter.increment());
+        console.log(counter.decrement());
+
+        // function outerFunction(){
+        //     let outervar="Outer";
+        //     function innerFunction(){
+        //         let innerVar="Inner";
+        //         console.log(outervar);
+        //     }
+        //     innerFunction();
+        //     console.log(innerVar);
+        // }
+        // outerFunction();
+
+    </script>
+</body>
+</html>

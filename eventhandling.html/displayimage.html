@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #d1{
+            justify-self: center;
+            justify-items: center;
+        }
+        #imgdiv{
+            justify-self: center;
+        }
+        *{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color:bisque;
+            color: red;
+            
+        }
+    </style>
+</head>
+<body>
+    <div id="d1">
+        <h1>Show Images using URL</h1>
+        <div style="font-weight:bold;">Enter image URL:
+        <input type="text" id="iurl"></div>
+        <br>
+        <div style="margin: 20px;"><button onclick="show()" style="background-color:orange; color: black; padding: 10px; border-radius: 5px;">Add Image</button></div>
+        <div id="er"></div>
+    </div>
+    <br>
+    <div id="imgdiv"></div>
+    <script>
+        var c=0
+        function show(){
+            if(document.getElementById('iurl').value==''){
+                if(c>0){
+                    document.getElementById('er').removeChild(document.getElementById('msg'));
+                }
+                var x=document.createElement('b');
+                x.innerText="Enter proper image url";
+                x.id='msg';
+                document.getElementById('er').appendChild(x);
+                c++;
+            }
+            else{
+                var img1=document.createElement('img');
+                img1.src=document.getElementById('iurl').value;
+                img1.style.width='200px';
+                img1.style.margin='10px';
+                img1.style.borderRadius='5px';
+                document.getElementById('imgdiv').appendChild(img1);
+                document.getElementById('iurl').value='';
+                if(c>0){
+                    document.getElementById('er').removeChild(document.getElementById('msg'));
+                    c=0;
+                }
+            }
+            
+        };
+    </script>
+</body>
+</html>

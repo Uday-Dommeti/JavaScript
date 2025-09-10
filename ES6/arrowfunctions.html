@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="btn" onclick="hello()">Hello</button>
+    <script>
+        // let a=10;
+        // let b=20;
+        // const add= (a,b) => a+b ;
+        // console.log(add(a,b));
+
+        // const greet= name => `Hello ${name} !`;
+        // console.log(greet('Uday'));
+
+        // const sayHi=() => 'Hi there';
+        // console.log(sayHi()); 
+
+        // const hello=() => console.log('Hello');
+
+        // const num=[1,2,3,4,5];
+        // let ans= num.map( a => 2*a);
+        // console.log(ans);
+        
+
+        // const people=[
+        //     { name: "Alice", age: 25 },
+        //     { name: "Bob", age: 17 },
+        //     { name: "Charlie", age: 30 }
+        // ]
+        // let res=people.filter((a) => a.age > 18 );
+        // console.log(res);
+
+        // let a=10,b=15;
+        // const compare=(a,b) => a>b ? a : b;
+        // console.log(compare(a,b));
+
+        // const ar=[1,2,3,4,5];
+        // let totalsum= ar.reduce( (a,b) => a+b);
+        // console.log(totalsum);
+
+        // function doSomethingAsync(callback){
+        //     setTimeout(() => {
+        //         const result="Operation complete";
+        //         callback(result);
+        //     },1000);
+        // }
+        // doSomethingAsync((res) => console.log(res));
+
+        // const fruits=['apple','banana','cherry'];
+        // const [f1,...f2]=fruits;
+        // console.log(f2);
+
+        // const profile={
+        //     person : {
+        //         firstName: 'Bob',
+        //         lastName: 'Smith'
+        //     },
+        //     location: 'Paris'
+        // };
+        // const { person:{ firstName }}= profile;
+        // console.log(firstName);
+
+        const books = [
+            { title: "The Hobbit", author: "Tolkien" },
+            { title: "Pride and Prejudice", author: "Austen" }
+        ];
+        const [{title},{author}]=books;
+        console.log(title,author);
+
+
+    </script>
+</body>
+</html>

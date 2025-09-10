@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="c1"></h1>
+    <button onclick="subtract()" onmousedown="subtractcount()" onmouseup="pause()">Subtract</button>
+    <button onclick="addition()" onmousedown="additioncount()" onmouseup="pause()">Add</button>
+    <button onclick="stop()">Reset</button>
+    <script>
+        var c=0;
+        var count=document.createElement('h1');
+        var longPress,longsub;
+        function addition(){
+            c++;
+            count.innerHTML=c;
+        }
+        function stop(){
+            c=0;
+            count.innerHTML=c;
+        }
+        function subtract(){
+            if(c==0){
+                c=0;
+            }
+            else{
+                c--;
+            }
+            count.innerHTML=c;
+        }
+        function additioncount(){
+            longPress=setInterval(function(){
+                c++;
+                count.innerHTML=c;
+            },500);
+        }
+        function subtractcount(){
+            if(c===0){
+                c=0;
+            }
+            else{
+                longsub=setInterval(function(){
+                    c--;
+                    count.innerHTML=c;
+                },500);
+            }
+        }
+        function pause(){
+            clearInterval(longPress);
+            clearInterval(longsub);
+        }
+        count.innerHTML=c;
+        document.getElementById('c1').appendChild(count);
+    </script>
+</body>
+</html>

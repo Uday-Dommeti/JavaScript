@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .imgs{
+            width: 180px;
+            margin:10px;
+            align-items:center;
+            /* border: 10px solid black; */
+        }
+        .btn{
+            color:orange;
+            background-color: black;
+            border: 2px solid white;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .btnover{
+            color:black;
+            background-color: rgb(233, 230, 230);
+            border: 2px solid white;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="pic" style="place-items: center;" style="background-color: black;"></div>
+    <button onclick="previous()" class="btn" onmouseover="btnover()">Previous</button>
+    <button onclick="next()" class="btn">Next</button>
+    <script>
+        var img1=["https://www.mciinstitute.edu.au/hs-fs/hubfs/The%20Four%20D%E2%80%99s%20of%20Success%20-%20sucess.png?width=500&height=333&name=The%20Four%20D%E2%80%99s%20of%20Success%20-%20sucess.png",
+        "https://carwow-uk-wp-3.imgix.net/18015-MC20BluInfinito-scaled-e1707920217641.jpg",
+        "https://cdn.motor1.com/images/mgl/MkO9NN/s1/future-supercars.webp"];
+        var c=0;
+        var x=document.getElementById('pic');
+        var p=document.createElement('img');
+        p.classList.add('imgs');
+        p.src=img1[c];
+        x.appendChild(p);
+        function previous(){
+            p.src=img1[c];
+            x.removeChild(p);
+            if(c==0){
+                c=img1.length-1;
+                p.src=img1[c];
+                x.appendChild(p);
+            }
+            else{
+                c--;
+                p.src=img1[c];
+                x.appendChild(p);
+            }
+        }
+        function next(){
+            p.src=img1[c];
+            x.removeChild(p);
+            if(c==(img1.length-1)){
+                c=0;
+                p.src=img1[c];
+                x.appendChild(p);
+            }
+            else{
+                c++;
+                p.src=img1[c];
+                x.appendChild(p);
+            }
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // const ar1=[1,2,3];
+        // const ar2=[4,5,6];
+        // console.log([...ar1,...ar2]);
+        // const br=[...ar1,11,12];
+        // const cr=ar1;
+        // ar1[1]=10;
+        // console.log(br);
+        // console.log(cr);
+
+        // const obj1={
+        //     a:1,
+        //     b:2
+        // };
+        // const obj2={
+        //     c:3,
+        //     d:4
+        // };
+        // const obj3={...obj1,...obj2};
+        // console.log(obj3)
+
+        // const defaults={
+        //     color:'red',
+        //     size:'medium'
+        // };
+        // const userOptions={
+        //     size:'large'
+        // };
+        // const obj={...defaults,...userOptions};
+        // console.log(obj);
+
+        // const person = { name: "Alice", age: 30 };
+        // const city='New Jersey';
+        // const update={...person,city};
+        // console.log(update);
+
+        // function add(x,y,z){
+        //     return x+y+z;
+        // }
+        // const nums=[5,20,6];
+        // console.log(add(...nums));
+
+        // function printNumbers(a, b, ...r) {
+        //     console.log("First two:", a, b);
+        //     console.log("Rest:", r);
+        // }
+        // printNumbers(3,67,4,32,0);
+
+        // const person={
+        //     name:'Uday',
+        //     age:22,
+        //     address:{
+        //         city:'Visakhapatnam'
+        //     }
+        // }
+        // const {address:{city},...a}=person;
+        // console.log(a,city);
+
+        // const product={
+        //     name:'Laptop',
+        //     price:1200,
+        //     features:['fast charge','Large RAM']
+        // }
+        // const defect='Low ROM';
+        // const device={...product};
+        // device['defect']='Low rom';
+        // device.features.pop('fast charge');
+        // console.log(product);
+        // console.log(device);
+
+        // const str='uday';
+        // const ar=[...str];
+        // console.log(ar);
+
+        // const calculator={
+        //     add(a,b){
+        //         return a+b;
+        //     },
+        //     subtract(a,b){
+        //         return a-b;
+        //     }
+        // };
+        // console.log(calculator.add(4,5));
+        // console.log(calculator.subtract(9,7));
+
+        const propertyName='city';
+        const value='London';
+        const person={
+            name:'Alice',
+            [propertyName]:value
+        };
+        console.log(person);
+
+;
+    </script>
+</body>
+</html>

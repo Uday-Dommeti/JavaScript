@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .plist{
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            justify-content: space-evenly;
+        }
+        .plist li{
+            justify-items: center;
+            box-shadow: 1px 1px 5px 1px gray;
+            margin: 10px;
+        }
+    </style>
+    
+</head>
+<body>
+    <div id="d2">
+        <ul id="pl1" class="plist">
+
+        </ul>
+    </div>
+    <div id="d1">
+        <input type="text" id="ltxt">
+        <button id="appbtn" onclick="apply()">Apply</button>
+        <button id="nextbtn" onclick="nextpage()">Next Page</button>
+    </div>
+    <script>
+        var l=5,s=0;
+        function getData(l,s){
+            // newul();
+            fetch('https://dummyjson.com/products?limit='+l+'&skip='+s)
+            .then(function(res){
+                return res.json();
+            })
+            .then(function (data){
+                // console.log(l,s);
+                // console.log('https://dummyjson.com/products?limit='+l+'&skip='+s);
+                data.products.forEach(function(x){
+                    var nli=document.createElement('li');
+                    var pimg=document.createElement('img');
+                    pimg.src=x.thumbnail;
+                    var pt=document.createElement('h3');
+                    pt.innerText=x.title;
+                    var pp=document.createElement('h4');
+                    pp.innerText='$ '+ x.price;
+                    var pstock=document.createElement('p');
+                    if(x.stock<10){
+                        pstock.innerText=x.stock+" left";
+                    }
+                    else{
+                        pstock.innerText="Available";
+                    }
+                    nli.appendChild(pimg);
+                    nli.appendChild(pt);
+                    nli.appendChild(pp);
+                    nli.appendChild(pstock);
+                    document.getElementById('pl1').appendChild(nli);
+                })
+            });
+        }
+
+        // document.getElementById('nextbtn').onclick=nextpage();
+
+        function nextpage(){
+            s=s+l;
+            // console.log(l,s);
+            remul();
+            newul();
+            getData(l,s);
+            if(s>190){
+                document.getElementById('d1').appendChild(document.getElementById('nextbtn'));
+            }
+        }
+
+        function apply(){
+            l=Number(document.getElementById('ltxt').value);
+            s=0;
+            remul();
+            newul();
+            getData(l,s);
+        }
+
+        getData(l,s);
+
+        function newul(){
+            var nlist=document.createElement('ul');
+            nlist.id='pl1';
+            nlist.classList.add('plist');
+            document.getElementById('d2').appendChild(nlist);
+        }
+
+        function remul(){
+            document.getElementById('d2').removeChild(document.getElementById('pl1'));
+        }
+
+    </script>
+</body>
+</html>

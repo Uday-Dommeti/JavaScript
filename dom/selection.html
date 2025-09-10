@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Main Heading</h1>
+    <h2>Subheading Level 2</h2>
+    <h3>Subheading Level 3</h3>
+    <div>
+        <p>This is a paragraph inside a div element. It provides some sample content for demonstration purposes.</p>
+    </div>
+    <p>This is another paragraph outside the div.</p>
+    <ul>
+        <li>First item in an unordered list</li>
+        <li>Second item in an unordered list</li>
+        <li>Third item in an unordered list</li>
+    </ul>
+    <ol>
+        <li>First item in an ordered list</li>
+        <li>Second item in an ordered list</li>
+        <li>Third item in an ordered list</li>
+    </ol>
+    <table border="1">
+        <tr>
+            <th>Header 1</th>
+            <th>Header 2</th>
+        </tr>
+        <tr>
+            <td>Row 1, Cell 1</td>
+            <td>Row 1, Cell 2</td>
+        </tr>
+        <tr>
+            <td>Row 2, Cell 1</td>
+            <td>Row 2, Cell 2</td>
+        </tr>
+    </table>
+    <script>
+        var p=document.getElementsByTagName('tr');
+        console.log(p);
+        var q=document.querySelectorAll('tr');
+        console.log(q);
+        q.forEach(function(e){
+            e.style.backgroundColor='red';
+        })
+    </script>
+</body>
+</html>

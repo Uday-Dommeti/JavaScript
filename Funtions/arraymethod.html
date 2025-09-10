@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //forEach() method
+        // var ar=[3,0,56,4,9];
+        // ar.forEach(function (element){
+        //     console.log(element);
+        // })
+
+        //map() method
+        // var ar=[34,5,68,3,0,9];
+        // var br=ar.map(function(a,i,e){
+        //     return 'Hi';
+        // })
+        // console.log(br);
+
+        //filter() method
+        // var ar=[78,4,3,20,8,56,4],b=9;
+        // var br=ar.filter(function(a,i,e){
+        //     if(i%2==0){
+        //         return e;
+        //     }
+        //     console.log(b);
+        // },b)
+        // console.log(br);
+
+        //reduce() method
+        // var ar=[4,6,3,8,90,2];
+        // var br=ar.reduce(function(a,b){
+        //     return a+b;
+        // })
+        // console.log(br);
+
+        var people =[
+                    {
+                    "firstname": "praveen",
+                    "lastname": "gubbala",
+                    "age": 36,
+                    "gender": "male",
+                    "city": "hyd",
+                    "salary": 10000
+                    },
+                    {
+                    "firstname": "srikanth",
+                    "lastname": "gubbala",
+                    "age": 32,
+                    "gender": "male",
+                    "city": "bengaluru",
+                    "salary": 20000
+                    },
+                    {
+                    "firstname": "pradeep",
+                    "lastname": "reddy",
+                    "age": 21,
+                    "gender": "male",
+                    "city": "hyd",
+                    "salary": 25000
+                    },
+                    {
+                    "firstname": "mounika",
+                    "lastname": "mudiraj",
+                    "age": 20,
+                    "gender": "female",
+                    "city": "nalgonda",
+                    "salary": 30000
+                    },
+                    {
+                    "firstname": "nikhil",
+                    "lastname": "m",
+                    "age": 22,
+                    "gender": "male",
+                    "city": "guntur",
+                    "salary": 2000
+                    },
+                    {
+                    "firstname": "riya",
+                    "lastname": "bhadouria",
+                    "age": 14,
+                    "gender": "female",
+                    "city": "indore",
+                    "salary": 40000
+                    }
+            ];
+
+        // people.forEach(function(e){
+        //     var s=e.firstname+" "+e.lastname;
+        //     console.log(s);
+        // });
+
+        // people.filter(function(a,i){
+        //     if(a.gender=='female'){
+        //         console.log(a.firstname+" "+a.lastname);
+        //     }
+        // });
+
+        // var ar=people.filter(function(a,i){
+        //     if(a.salary>25000){
+        //         console.log(a.firstname+" "+a.lastname);
+        //         return true;
+        //     }
+        // });
+        // console.log(ar);
+        // var br=ar.map(function(b,c){
+        //     return b.firstname+" "+b.lastname+" "+1.25*b.salary;
+        // })
+        // console.log(br.join("\n"));
+
+        // for(var i in people){
+        //     for(var j in people[i]){
+        //         if(j=='salary' && people[i][j]>25000){
+        //             console.log(people[i][j='firstname']+" "+people[i][j='lastname']);
+        //             people[i][j='salary']+=0.15*people[i][j='salary'];
+        //             console.log(people[i][j]);
+        //         }
+        //     }
+        // }
+
+        // var x=prompt('Enter city name');
+        // for(var i in people){
+        //     for(var j in people[i]){
+        //         if(j=='city' && people[i][j]==x){
+        //             console.log(people[i][j='firstname']+" "+people[i][j='lastname']);
+        //         }
+        //     }
+        // }
+
+        // var ans=[];
+        // for(var i in people){
+        //     var s="";
+        //     for(var j in people[i]){
+        //         if(j=='firstname' || j=='lastname'){
+        //             s+=people[i][j];
+        //         }
+        //     }
+        //     ans[i]=s;
+        // }
+        // console.log(ans);
+        // for(var i=0;i<=ans.length-1;i++){
+        //     for(var j=i+1;j<=ans.length-1;j++){
+        //         if(ans[i].charAt(0)>ans[j].charAt(0)){
+        //             var k=ans[i];
+        //             ans[i]=ans[j];
+        //             ans[j]=k;
+        //         }
+        //     }
+        // }
+        // console.log(ans);
+
+        // var ans=[];
+        // for(var i in people){
+        //     var s="";
+        //     for(var j in people[i]){
+        //         if(j=='firstname' || j=='lastname'){
+        //             s+=people[i][j];
+        //         }
+        //     }
+        //     ans[i]=s;
+        // }
+        // var age=[];
+        // for(var i in people){
+        //     for(var j in people[i]){
+        //         if(j=='age'){
+        //             age[i]=people[i][j];
+        //         }
+        //     }
+        // }
+        // console.log(ans);
+        // for(var i=0;i<=ans.length-1;i++){
+        //     for(var j=i+1;j<=ans.length-1;j++){
+        //         if(age[i]>age[j]){
+        //             var k=ans[i];
+        //             ans[i]=ans[j];
+        //             ans[j]=k;
+        //             k=age[i];
+        //             age[i]=age[j];
+        //             age[j]=k;
+        //         }
+        //     }
+        // }
+        // console.log(ans);
+
+        // var ar=people.filter(function(a,i){
+        //     if(a.firstname[0]=='p'){
+        //         return true;
+        //     }
+        // });
+        // var br=ar.map(function(a,i){
+        //     return a.firstname.toUpperCase()+" "+a.lastname;
+        // })
+        // console.log(br.join("\n"));
+
+        // var x=people.map(function(a,b){
+        //     return a.age;
+        // });
+        // console.log(x);
+        // var avg=x.reduce(function(c,d){
+        //     return (c+d)/2;
+        // });
+        // console.log(avg);
+
+        // var ar=people.sort(function(a,b){
+        //     return a.lastname>b.lastname? 1 : -1;
+        // });
+        // console.log(ar);
+
+        // var ar=people.map(function(a,i){
+        //     return a.city;
+        // });
+        // var br=ar.filter(function(b,i){
+        //     return ar.indexOf(b)===i;
+        // })
+        // console.log(br);
+
+        // people.forEach(function(a,i){
+        //     a['role']='Software Engineer';
+        // });
+        // console.log(people);
+        
+    </script>
+</body>
+</html>

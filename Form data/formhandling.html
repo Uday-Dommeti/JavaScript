@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<form onsubmit="show(event)">
+    <input type="input" name="firstname" value="Uday" placeholder="firstname">
+    <br>
+    <input type="input" name="lastname" value="Dommeti" placeholder="lastname">
+    <br>
+    <input type="input" name="age" value="22" placeholder="age">
+    <br>
+    <input type="date" name="dob" value="2003-05-30">
+    <br>
+    Gender:
+    <input type="radio" name="gen" checked value="Male">:Male
+    <input type="radio" name="gen" value="Female">:Female
+    <input type="radio" name="gen" value="Others">:Others
+    <br>
+    Acted with:
+    <input type="checkbox" name="actedwith" checked value="NTR">:NTR
+    <input type="checkbox" name="actedwith" value="ANR">:ANR
+    <input type="checkbox" name="actedwith" checked value="Krishna">:Krishna
+    <input type="checkbox" name="actedwith" value="Chiranjeevi">:Chiranjeevi
+    <input type="checkbox" name="actedwith" value="Pawan kalyan">:Pawan kalyan
+    <button>Show data in Table</Table></button>
+</form>
+<table border="2px" width="100%" align="center">
+    <tr>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Age</th>
+        <th>Date of Birth</th>
+        <th>Gender</th>
+        <th>Acted with</th>
+    </tr>
+    <tbody id="tb1" align="center">
+
+    </tbody>
+</table>
+<body>
+    <script>
+        var c=0;
+        function show(ev){
+            ev.preventDefault();
+            var fd=new FormData(ev.target);
+            // console.log(fd);
+            var data={}
+            for(var x of fd.entries()){
+                data[x[0]]=x[1];
+            }
+            fd.forEach(function(a,b){
+                // console.log(fd.getAll(b));
+                if(fd.getAll(b).length>1){
+                    data[b]=fd.getAll(b);
+                }
+                else{
+                    data[b]=fd.get(b);
+                }
+            })
+            // console.log(data);
+            var ar=data;
+
+            var ntr=document.createElement('tr');
+            var fntd=document.createElement('td');
+            fntd.innerHTML=ar.firstname;
+            var lntd=document.createElement('td');
+            lntd.innerHTML=ar.lastname;
+            var antd=document.createElement('td');
+            antd.innerHTML=ar.age;
+            var gntd=document.createElement('td');
+            gntd.innerHTML=ar.gen;
+            var dobntd=document.createElement('td');
+            dobntd.innerHTML=ar.dob;
+            var awntd=document.createElement('td');
+            awntd.innerHTML=ar.actedwith;
+            ntr.appendChild(fntd);
+            ntr.appendChild(lntd);
+            ntr.appendChild(antd);
+            ntr.appendChild(gntd);
+            ntr.appendChild(dobntd);
+            ntr.appendChild(awntd);
+            if(c>0){
+                document.getElementById('tb1').removeChild(document.getElementById('tb1').children[0]);
+                c--;
+            }
+            document.getElementById('tb1').appendChild(ntr);
+            c++;
+            
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .plist{
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            justify-content: space-evenly;
+        }
+        .plist li{
+            justify-items: center;
+            box-shadow: 1px 1px 5px 1px gray;
+            margin: 10px;
+        }
+        .nbtn{
+            display: flex;
+            justify-content: center;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- <img id="img1" src="">
+    <h3 id="pt"></h3>
+    <h4 id="pp"></h4>
+    <button onclick="nextpro()">Next product</button> -->
+    <!-- <ul id="pl1" class="plist">
+
+    </ul> -->
+    <div id="d2"></div>
+    <div id="d1" class="nbtn">
+        <span id="s1"></span>
+        <button id="1btn" onclick="page1()">1</button>
+        <button id="2btn" onclick="page2()">2</button>
+        <button id="3btn" onclick="page3()">3</button>
+        <!-- <button id="nextbtn" onclick="nextpage()">></button></div> -->
+    <script>
+        // var pid=1;
+        // function getData(pid){
+        //     fetch('https://dummyjson.com/products/'+pid)
+        //     .then(function(res){
+        //         return res.json();
+        //     })
+        //     .then(function(data){
+        //         // console.log(data);
+        //         document.getElementById('img1').src=data.thumbnail;
+        //         document.getElementById('pt').innerText=data.title;
+        //         document.getElementById('pp').innerText=data.price;
+        //     });
+        // }
+        // function nextpro(){
+        //     pid++;
+        //     getData(pid);
+        // }
+        // getData(pid);
+
+        var pid=0;
+        function getData(pid){
+            newul();
+            fetch('https://dummyjson.com/products?limit=54')
+            .then(function(res){
+                return res.json();
+            })
+            .then(function(data){
+                var ar=[];
+                // console.log(pid);
+                for(var i=0;i<=9;i++){
+                    ar[i]=data.products[i+pid];
+                }
+                ar.forEach(function(x){
+                    var nli=document.createElement('li');
+                    var pimg=document.createElement('img');
+                    pimg.src=x.thumbnail;
+                    var pt=document.createElement('h3');
+                    pt.innerText=x.title;
+                    var pp=document.createElement('h4');
+                    pp.innerText='$ '+ x.price;
+                    var pstock=document.createElement('p');
+                    if(x.stock<10){
+                        pstock.innerText=x.stock+" left";
+                    }
+                    else{
+                        pstock.innerText="Available";
+                    }
+                    nli.appendChild(pimg);
+                    nli.appendChild(pt);
+                    nli.appendChild(pp);
+                    nli.appendChild(pstock);
+                    document.getElementById('pl1').appendChild(nli);
+                    
+                });
+                
+            });
+            
+        }
+
+        function nextpage(){
+            remuli();
+            newul();
+            pid=pid+10;
+            getData(pid);
+            // if(pid==20){
+            //     remnextbtn();
+            // }
+            if(pid==10){
+                prevbtn();
+            }
+        }
+
+        function page1(){
+            remuli();
+            if(pid>10){
+                newbtn();
+            }
+            if(pid!=0){
+                remprebtn();
+            }
+            pid=0;
+            getData(pid);
+        }
+
+        function page2(){
+            remuli();
+            if(pid==20){
+                newbtn();
+            }
+            if(pid==0){
+                prevbtn();
+            }
+            pid=10;
+            getData(pid);
+        }
+
+        function page3(){
+            remuli();
+            if(pid==0){
+                prevbtn();
+            }
+            if(pid!=20){
+                remnextbtn();
+            }
+            pid=20;
+            getData(pid);
+        }
+
+        function newul(){
+            var nlist=document.createElement('ul');
+            nlist.id='pl1';
+            nlist.classList.add('plist');
+            document.getElementById('d2').appendChild(nlist);
+        }
+
+        function newbtn(){
+            var newbutton=document.createElement('button');
+            newbutton.innerText='>';
+            newbutton.onclick=nextpage;
+            newbutton.id='nextbtn';
+            document.getElementById('d1').appendChild(newbutton);
+        }
+
+        function prevbtn(){
+            var prebutton=document.createElement('button');
+            prebutton.innerText='<';
+            prebutton.onclick=prepage;
+            prebutton.id='prebtn';
+            document.getElementById('s1').appendChild(prebutton);
+        }
+
+        function prepage(){
+            remuli();
+            newul();
+            pid=pid-10;
+            getData(pid);
+            if(pid==0){
+                remprebtn();
+            }
+            if(pid==10){
+                newbtn();
+            }
+            if(pid==20){
+                prevbtn();
+            }
+        }
+
+        function remnextbtn(){
+            document.getElementById('d1').removeChild(document.getElementById('nextbtn'));
+        }
+
+        function remprebtn(){
+            document.getElementById('s1').removeChild(document.getElementById('prebtn'));
+        }
+
+        function remuli(){
+            document.getElementById('d2').removeChild(document.getElementById('pl1'));
+        }
+
+        getData(pid);
+        newbtn();
+
+    </script>
+</body>
+</html>

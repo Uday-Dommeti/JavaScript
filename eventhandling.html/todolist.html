@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .newt{
+            padding:10px;
+            margin: 2px;
+        }
+        .btn{
+            padding:10px;
+            margin-left: 3px;
+            border-radius: 5px;
+            border: 3px solid green;
+        }
+        .pg2{
+            justify-items: center;
+        }
+        .tah{
+            background-color: aliceblue;
+        }
+        .taskbody{
+            background-color: aliceblue;
+        }
+    </style>
+</head>
+<body style="background-color: cyan;">
+    <div class="pg2">
+        <h1>To Do List</h1>
+        <div id="d1" class="newt">
+            <button onclick="nt()" id="ntbtn" class="btn">Add Task</button>
+        </div>
+        <table border="10px" cellpadding="10px" width="300px">
+            <thead class="tah">
+                <th>Task</th>
+                <th>Status</th>
+            </thead>
+            <tbody id="taskbody" align="center" class="taskbody">
+
+            </tbody>
+        </table>
+        
+        <br>
+    </div>
+    <script>
+        function nt(){
+            var v=document.getElementById("ntbtn");
+            document.getElementById('d1').removeChild(v);
+            var newtask=document.createElement('input');
+            newtask.classList.add('btn');
+            document.getElementById("d1").appendChild(newtask);
+            var abtn=document.createElement('button');
+            abtn.innerHTML='Add';
+            abtn.classList.add('btn');
+            abtn.onclick= inserttask;
+            document.getElementById("d1").appendChild(abtn);
+            function inserttask(){
+                var x=newtask.value;
+                var ntr=document.createElement('tr');
+                var lt=document.createElement('td');
+                lt.innerHTML=x;
+                var sntd=document.createElement('td');
+                var dbtn=document.createElement('button');
+                dbtn.innerHTML='Mark as done';
+                dbtn.classList.add('btn')
+                sntd.appendChild(dbtn);
+                ntr.appendChild(lt);
+                ntr.appendChild(sntd);
+                document.getElementById('taskbody').appendChild(ntr);
+                document.getElementById('d1').removeChild(newtask);
+                document.getElementById('d1').removeChild(abtn);
+                document.getElementById('d1').appendChild(v);
+                dbtn.onclick=done;
+                function done(){
+                    sntd.innerHTML='Done';
+                }
+            }
+        }
+        
+        
+
+        
+        
+    </script>
+</body>
+</html>

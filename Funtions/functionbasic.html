@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // function add(a,b){
+        //     return a+b;
+        // }
+        // console.log(add(5,10));
+
+        // function compare(a,b,c){
+        //     var ar=[a,b,c];
+        //     max=0;
+        //     for(var i in ar){
+        //         if(ar[i]>max){
+        //             max=ar[i];
+        //         }
+        //     }
+        //     return max;
+        // }
+        // var greatest=compare(56,102,98);
+        // console.log(greatest);
+
+        // function sortNum(a,b,c){
+        //     var ar=[a,b,c];
+        //     for(var i=0;i<=ar.length-1;i++){
+        //         for(var j=i+1;j<=ar.length-1;j++){
+        //             if(ar[i]>ar[j]){
+        //                 var k=ar[i];
+        //                 ar[i]=ar[j];
+        //                 ar[j]=k;
+        //             }
+        //         }
+        //     }
+        //     return ar;
+        // }
+        // var asc=sortNum(44,90,23).toString();
+        // console.log(asc);
+
+        // function fact(n){
+        //     var f=1;
+        //     for(var i=n;i>=1;i--){
+        //         f*=i;
+        //     }
+        //     return f;
+        // }
+        // var a=8;
+        // console.log(fact(a));
+
+        // function rev(a){
+        //     var b=a.toString().split("");
+        //     for(var i=0;i<=(b.length-1)/2;i++){
+        //         var k=b[i];
+        //         b[i]=b[b.length-i-1];
+        //         b[b.length-i-1]=k;
+        //     }
+        //     return b.join("");
+        // }
+        // var num=37;
+        // console.log(rev(num));
+
+        // function palindrome(a){
+        //     var b=a.toString().split("");
+        //     for(var i=0;i<=(b.length-1)/2;i++){
+        //         if(b[i]!=b[b.length-i-1]){
+        //             return false;
+        //         }
+        //     }
+        //     return true;
+        // }
+        // var num=7892987;
+        // if(palindrome(num)){
+        //     console.log("Palindrome");
+        // }
+        // else{
+        //     console.log("Not a Palindrome");
+        // }
+
+        // function isPrime(a){
+        //     if(a<=0){
+        //         return false;
+        //     }
+        //     else{
+        //         var count=0;
+        //         for(var i=1;i<=a;i++){
+        //             if(a%i==0){
+        //                 count++;
+        //             }
+        //         }
+        //         if(count>2){
+        //             return false;
+        //         }
+        //         else{
+        //             return true;
+        //         }
+        //     }
+        // }
+        // var num=-9;
+        // if(isPrime(num)){
+        //     console.log("Is a prime");
+        // }
+        // else{
+        //     console.log("Not a prime");
+        // }
+
+        // function digits(a){
+        //     var b=a.toString();
+        //     return b.length;
+        // }
+        // var num=9928272;
+        // console.log(digits(num));
+
+        // function even(a,b){
+        //     var ar=[];
+        //     var j=0
+        //     for(var i=a+1;i<b;i++){
+        //         if(i%2==0){
+        //             ar[j]=i;
+        //             j++;
+        //         }
+        //     }
+        //     return ar.toString().replaceAll(","," ");
+        // }
+        // var x=1;
+        // var y=20;
+        // console.log(even(x,y));
+
+        // function cube(a){
+        //     return a*a*a;
+        // }
+        // var num=5;
+        // console.log(cube(num));
+
+        // function compare(a){
+        //     var max=0;
+        //     for(var i in a){
+        //         if(a[i]>max){
+        //             max=a[i];
+        //         }
+        //     }
+        //     return max;
+        // }
+        // var ar=[4,3,56,789,0];
+        // console.log(compare(ar));
+
+        // function product(a){
+        //     var ans=1;
+        //     for(var i in a){
+        //         ans*=a[i];
+        //     }
+        //     return ans;
+        // }
+        // var ar=[3,5,7,2];
+        // console.log(product(ar));
+
+        // function duplicate(a){
+        //     for(var i=0;i<=a.length-1;i++){
+        //         for(j=i+1;j<=a.length-1;j++){
+        //             if(a[i]==a[j]){
+        //                 a.splice(j,1);
+        //                 j--;
+        //                 i--;
+        //             }
+        //         }
+        //     }
+        //     return a;
+        // }
+        // var ar=[3,4,5,3,6,4,5,5,5,5,4,6,6,3,4];
+        // console.log(duplicate(ar));
+
+        // function noc(a,b){
+        //     var count=0;
+        //     for(var i in a){
+        //         if(a[i]==b){
+        //             count++;
+        //         }
+        //     }
+        //     return count;
+        // }
+        // var ar=[3,5,6,9,4,0,5,5,4];
+        // console.log(noc(ar,8));
+
+        // function isAsc(a){
+        //     for(var i=0;i<=a.length-2;i++){
+        //         if(a[i]>a[i+1]){
+        //             return false;
+        //         }
+        //     }
+        //     return true;
+        // }
+        // var ar=[2,4,5,6,7,0];
+        // if(isAsc(ar)){
+        //     console.log("Ascending order");
+        // }
+        // else{
+        //     console.log("Not Ascending order");
+        // }
+
+        function merge(a,b){
+            var k=[[a]+","+[b]];
+            console.log(k.length);
+            for(var i=0;i<k.length-1;i++){
+                console.log(k[i]);
+            }
+        }
+        var x=[3,5,2,4];
+        var y=[6,4,2];
+        merge(x,y);
+    </script>
+</body>
+</html>

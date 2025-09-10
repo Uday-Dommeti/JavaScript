@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var num= "praveen is a is boy praveen";
+        // var k=num.toString().split("").reverse().join("");
+        // var m=k.split("");
+        // var n=m.reverse().join("");
+        // console.log(k);
+        // console.log(m);
+        // console.log(n);
+        // console.log(num.toString().length);
+        // num=num.toUpperCase();
+        // console.log(num);
+        // var k=num.replaceAll(" ","")
+        // console.log(k.length,k);
+        // var k=num.split("");
+        // console.log(k);
+        
+        var k=num.split(" ");
+        // console.log(k.sort());
+        for(var i=0; i<=k.length-1;i++){
+            var count=0;
+            for(var j=i+1;j<=k.length-1;j++){
+                if(k[i]==k[j]){
+                    count++;
+                    k.splice(j,1);
+                }
+            }
+            console.log(k[i],count);
+        }
+        // var l=k.length;
+        // for(var i=l-1;i>=0;i--){
+        //     for(var j=0;j<i;j++){
+        //         if(k[i]==k[j]){
+        //             k.splice(i,1);
+        //             break;
+        //         }
+        //     }
+        // }
+        // num=k.join("");
+        // console.log(num);
+        
+        // for(var i=0;i<=k.length-1;i++){
+            
+        //     if(k[i].match(/[0-9]/g)){
+        //         console.log(k[i]);
+        //         k.splice(i,1);
+        //         i--;
+        //     }
+        // }
+        // console.log(k.join("").replaceAll("   "," ").replaceAll("  "," "));
+        // console.log(k.length);
+        // var searchString="cOmmAnDiNg";
+        // var ans=false;
+        // if(num.toLowerCase().includes(se archString.toLowerCase())){
+        //     ans=true;
+        // }
+        // console.log(ans);
+    </script>
+</body>
+</html>
